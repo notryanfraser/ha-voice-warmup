@@ -34,7 +34,7 @@ Report back on:
   - Watch for aliases that are also another device's name, such as a PC and a server that share a name. Those make wrong-device actions.
 - **Satellites.** Which areas have one, and whether each satellite's device is assigned to the right area. Everything room-aware depends on this.
 - **Existing voice automations.** List all sentence-trigger automations, then check for overlaps (see Step 3).
-- **Speech.** Which STT and TTS I use and the time to first audio. Whisper `small.en` is a big accuracy step up from `base.en`. If he uses whisper.cpp, `--suppress-nst` stops the satellite's own chime being transcribed as "*Ding*". Streaming TTS (speaks each sentence as it completes) makes long answers feel much faster.
+- **Speech.** Which STT and TTS I use and the time to first audio. Whisper `small.en` is a big accuracy step up from `base.en`. If whisper.cpp is in use, `--suppress-nst` stops the satellite's own chime being transcribed as "*Ding*". Streaming TTS (speaks each sentence as it completes) makes long answers feel much faster.
 
 Use `conversation/agent/homeassistant/debug` (WebSocket) with a satellite's `device_id` to see what a sentence would match without running it.
 
