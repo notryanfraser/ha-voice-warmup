@@ -1,0 +1,18 @@
+[Unit]
+Description=Load the Home Assistant voice model into GPU memory and warm its prompt
+# Add your own STT/TTS service names to After= and Wants= so they start first.
+After=ollama.service network-online.target
+Requires=ollama.service
+
+[Service]
+Type=oneshot
+# Edit these to match your setup. CTX must equal HA's agent context size.
+Environment="MODEL=qwen3:4b-instruct-2507-q4_K_M"
+Environment="CTX=8192"
+# Ports of your speech services on this host, e.g. Wyoming STT 10300 and TTS 10200. Leave empty if none.
+Environment="WAIT_PORTS=10300 10200"
+ExecStart=/usr/local/bin/ollama-preload.sh
+TimeoutStartSec=600
+
+[Install]
+WantedBy=multi-user.target

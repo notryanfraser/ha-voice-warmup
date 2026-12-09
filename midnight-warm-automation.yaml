@@ -1,0 +1,17 @@
+# Add in the HA UI (Automations > Create > Edit in YAML), or paste into automations.yaml.
+# Change the agent_id to your own agent's entity id (Developer tools > States, "conversation.").
+# Only needed if your agent's prompt contains the date or time (a template such as now()).
+alias: Voice - Midnight - Warm Agent Prompt
+description: >-
+  Asks the agent one trivial question just after midnight so Ollama rebuilds its prompt cache
+  (the prompt carries the date, so it changes at midnight) before the first real question.
+triggers:
+- trigger: time
+  at: 00:00:30
+actions:
+- action: conversation.process
+  data:
+    agent_id: conversation.your_agent_here
+    text: What time is it?
+  continue_on_error: true
+mode: single
