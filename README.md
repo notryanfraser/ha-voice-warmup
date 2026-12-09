@@ -1,5 +1,7 @@
 # Keep the HA voice model warm
 
+Also in this repo: [PROMPT.md](PROMPT.md), a prompt you can give an AI coding assistant to audit and improve a Home Assistant voice setup (exposure, voice automations, web search, testing). Its Step 6 uses the files below.
+
 Four small pieces that cut the first-request time of a local Ollama voice agent from about
 13 s to about 3 s (measured on a Jetson Orin Nano with Qwen3-4B-Instruct and ~100 exposed
 entities). The slow part is reading HA's 6,000-token system prompt and tool list, not
@@ -46,3 +48,7 @@ writing the answer, so the goal is to have that prompt already in the model's ca
 
 Restart the model host, wait for boot to finish, and time the first voice question. Then ask a
 second one. With the warm-up the two should be within a second or so of each other.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
